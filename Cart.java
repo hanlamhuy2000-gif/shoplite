@@ -31,6 +31,10 @@ public class Cart {
         return total;
     }
 
+    public Map<Product, Integer> getItems() {
+        return Map.copyOf(items);
+    }
+
     public int lineCount() {
         return items.size();
     }

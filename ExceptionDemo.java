@@ -1,3 +1,4 @@
+import java.util.Map;
 
 public class ExceptionDemo {
     public static void main(String[] args) {
@@ -44,7 +45,37 @@ public class ExceptionDemo {
             } catch (OutOfStockException e) {
                 System.out.println(customers[i] + ": sorry, only " + e.getAvailable()
                         + " " + e.getProduct().getName() + " left");
+            } finally {
+                System.out.println("(processed " + customers[i] + ")");
             }
+        }
+        Inventory store = new Inventory();
+        Product raincoat = new Product("Áo mưa", 300_000);
+        Product hat = new Product("Mũ", 120_000);
+        store.addStock(raincoat, 5);
+        store.addStock(hat, 1);
+
+        Cart cart = new Cart();
+        cart.add(raincoat, 2);
+        cart.add(hat, 3);          // only 1 hat in stock!
+
+        try {
+            checkout(cart, store);
+            System.out.println("Checkout OK");
+        } catch (OutOfStockException e) {
+            System.out.println("Checkout failed: " + e.getMessage());
+        }
+        System.out.println("Raincoats left: " + store.available(raincoat));
+        System.out.println("Hats left: " + store.available(hat));
+
+
+    }
+
+    static void checkout(Cart cart, Inventory inventory) {   // ← its own method, AFTER main
+        for (Map.Entry<Product, Integer> entry : cart.getItems().entrySet()) {
+            Product product = entry.getKey();
+            int quantity = entry.getValue();
+            inventory.reserve(product, quantity);
         }
     }
 }
