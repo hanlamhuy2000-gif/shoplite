@@ -37,3 +37,18 @@ compile time with interface and can be fix sooner
 -bit confuse about return amount <= MAX_AMOUNT.
 
 - so only main file can be run with debug, there alway only one main? what happen when we have multiple main
+
+## day 7
+
+- learn about list and Map, hasCode() and equal
+  -a bit confuse still about the getter , entry, and differnt in how to call list and map.
+  -how to rember or these code structure
+
+## day 8
+
+_learn about try/catch and the different of it with throw, leanr OutOfStockException. leanr about for each loop, super
+(). make function that can check stock
+_I can read and understand these code better now, thank you Claude, I saw the code and can understand what they do. But
+Im afraid my memmory might not be good enough to use , apply these code if I was asked to make an app on my own without
+your help, I froze when you ask me to make ckeck out
+_I dont even know what to ask.
