@@ -52,3 +52,10 @@ _I can read and understand these code better now, thank you Claude, I saw the co
 Im afraid my memmory might not be good enough to use , apply these code if I was asked to make an app on my own without
 your help, I froze when you ask me to make ckeck out
 _I dont even know what to ask.
+
+## day 09
+
+- learn how to change status with switch, learn about enum
+- still abit confuse about where to declare a variable from what method/ arry like next, a bit overwhelmed by all class
+  name
+- no further question
