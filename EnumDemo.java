@@ -37,5 +37,9 @@ public class EnumDemo {
         } catch (IllegalStateException e) {
             System.out.println(e.getMessage());
         }
+
+        System.out.println(PaymentStatus.UNPAID.canMoveTo(PaymentStatus.PAID));      // TRUE
+        System.out.println(PaymentStatus.PAID.canMoveTo(PaymentStatus.UNPAID));      // FALSE
+        System.out.println(PaymentStatus.REFUNDED.canMoveTo(PaymentStatus.PAID));    // FALSE
     }
 }
