@@ -12,8 +12,8 @@ public class ShopDemo {
         System.out.println(shirt);
         System.out.println(hat);
 
-        Customer thuy = new Customer("Thuy", "water@gmail.com", "GOLD");
-        Customer hoa = new Customer("Hoa", "fire@gmail.com", "NONE");
+        Customer thuy = new Customer("Thuy", "water@gmail.com", MemberTier.GOLD);
+        Customer hoa = new Customer("Hoa", "fire@gmail.com", MemberTier.NONE);
 
 
         System.out.println(thuy);
@@ -34,5 +34,6 @@ public class ShopDemo {
             PaymentMethod method = methods[i];
             System.out.println(method.name() + ": fee " + method.fee(total) + ", available: " + method.canPay(total));
         }
+
     }
 }
