@@ -17,6 +17,9 @@ public class PriceCalculator {
     }
 
     public static long calculateTotal(Product product, int quantity, MemberTier tier) {
+        if (product == null) {
+            throw new IllegalArgumentException("product cannot be null");
+        }
         if (quantity <= 0) {
             throw new IllegalArgumentException("quantity cant be zero or below");
         }

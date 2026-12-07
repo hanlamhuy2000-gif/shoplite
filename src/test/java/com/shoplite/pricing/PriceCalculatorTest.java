@@ -50,4 +50,10 @@ class PriceCalculatorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> PriceCalculator.calculateTotal(new Product("Áo thun", 250_000), 3, null));
     }
+
+    @Test
+    void nullProduct_isRejected() {
+        assertThrows(IllegalArgumentException.class,
+                () -> PriceCalculator.calculateTotal(null, 1, MemberTier.NONE));
+    }
 }
