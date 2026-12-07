@@ -59,3 +59,17 @@ _I dont even know what to ask.
 - still abit confuse about where to declare a variable from what method/ arry like next, a bit overwhelmed by all class
   name
 - no further question
+
+## day 10
+
+- I learn more way to work with arrays, using stream and its method like filter, map , collect.
+- that is a lot of knowledge , so I still try to remember them all, like when to use what varibale, when to call what
+  class. sometimes they overlap each others
+- how can I have better memory
+
+## day 11
+
+-today I learn how to rebuild my project with maven. How the files are arranged and many common error. I also learn how
+to use @Test
+-still confuse on how to read the error better on intelji and powershell.
+-I understand what is the main and branch of git but their code are quite confusing , I cant tell which im working on
