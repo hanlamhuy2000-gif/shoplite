@@ -1,3 +1,5 @@
+import com.shoplite.product.Product;
+
 public class OutOfStockException extends RuntimeException {
     private final Product product;
     private final int requested;

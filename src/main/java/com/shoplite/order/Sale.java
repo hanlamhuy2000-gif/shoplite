@@ -1,3 +1,5 @@
+import com.shoplite.product.Product;
+
 public class Sale {
     private final Product product;
     private final int quantity;

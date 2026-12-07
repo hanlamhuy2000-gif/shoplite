@@ -1,3 +1,5 @@
+import com.shoplite.product.Product;
+
 public class ShopDemo {
     public static void main(String[] args) {
         Product shirt = new Product("Áo thun", 250_000);

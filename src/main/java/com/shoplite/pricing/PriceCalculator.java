@@ -1,3 +1,5 @@
+import com.shoplite.product.Product;
+
 public class PriceCalculator {
     static final long FREE_SHIPPING_THRESHOLD = 500_000;
     static final long VAT_PERCENT = 10;
