@@ -21,7 +21,7 @@ public class PriceCalculator {
             throw new IllegalArgumentException("product cannot be null");
         }
         if (quantity <= 0) {
-            throw new IllegalArgumentException("quantity cant be zero or below");
+            throw new IllegalArgumentException("Quantity must be positive, got: " + quantity);
         }
         if (tier == null) {
             throw new IllegalArgumentException("Member tier must not be null");
