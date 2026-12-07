@@ -1,3 +1,5 @@
+package com.shoplite.payment;
+
 public interface PaymentMethod {
     String name();
 

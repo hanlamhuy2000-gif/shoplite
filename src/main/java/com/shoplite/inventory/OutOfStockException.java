@@ -1,3 +1,5 @@
+package com.shoplite.inventory;
+
 import com.shoplite.product.Product;
 
 public class OutOfStockException extends RuntimeException {

@@ -1,3 +1,5 @@
+package com.shoplite.order;
+
 import com.shoplite.product.Product;
 
 public class Sale {

@@ -1,3 +1,5 @@
+package com.shoplite.payment;
+
 public enum PaymentStatus {
     // khai báo các Enum
     UNPAID, PAID, REFUNDED;

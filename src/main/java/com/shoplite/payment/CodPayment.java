@@ -1,3 +1,5 @@
+package com.shoplite.payment;
+
 public class CodPayment implements PaymentMethod {
     private static final long FEE = 15_000;
     private static final long MAX_AMOUNT = 2_000_000;

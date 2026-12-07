@@ -1,3 +1,7 @@
+package com.shoplite.practice;
+
+import com.shoplite.order.OrderStatus;
+import com.shoplite.order.Sale;
 import com.shoplite.product.Product;
 
 import java.util.Comparator;

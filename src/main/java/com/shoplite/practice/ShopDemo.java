@@ -1,3 +1,8 @@
+package com.shoplite.practice;
+
+import com.shoplite.customer.Customer;
+import com.shoplite.customer.MemberTier;
+import com.shoplite.payment.*;
 import com.shoplite.product.Product;
 
 public class ShopDemo {

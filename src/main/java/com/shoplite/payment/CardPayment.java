@@ -1,3 +1,7 @@
+package com.shoplite.payment;
+
+import com.shoplite.pricing.PriceCalculator;
+
 public class CardPayment implements PaymentMethod {
     private static final long FEE_PERCENT = 2;
 

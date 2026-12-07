@@ -1,3 +1,5 @@
+package com.shoplite.order;
+
 public class Order {
     private OrderStatus status = OrderStatus.PENDING;
 

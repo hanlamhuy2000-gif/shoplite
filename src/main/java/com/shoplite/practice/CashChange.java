@@ -1,3 +1,5 @@
+package com.shoplite.practice;
+
 public class CashChange {
     public static void main(String[] args) {
         long price = 455_000;

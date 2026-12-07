@@ -1,3 +1,8 @@
+package com.shoplite.practice;
+
+import com.shoplite.cart.Cart;
+import com.shoplite.inventory.Inventory;
+import com.shoplite.inventory.OutOfStockException;
 import com.shoplite.product.Product;
 
 import java.util.Map;

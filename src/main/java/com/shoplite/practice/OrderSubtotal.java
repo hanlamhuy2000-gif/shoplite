@@ -1,3 +1,5 @@
+package com.shoplite.practice;
+
 public class OrderSubtotal {
     public static void main(String[] args) {
         long[] prices = {250_000, 120_000, 45_000};

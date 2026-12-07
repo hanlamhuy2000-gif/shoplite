@@ -1,3 +1,10 @@
+package com.shoplite.practice;
+
+import com.shoplite.customer.MemberTier;
+import com.shoplite.order.Order;
+import com.shoplite.order.OrderStatus;
+import com.shoplite.payment.PaymentStatus;
+
 public class EnumDemo {
     public static void main(String[] args) {
         MemberTier tier = MemberTier.GOLD;

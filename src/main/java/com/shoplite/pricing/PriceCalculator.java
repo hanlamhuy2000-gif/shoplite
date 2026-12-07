@@ -1,3 +1,6 @@
+package com.shoplite.pricing;
+
+import com.shoplite.customer.MemberTier;
 import com.shoplite.product.Product;
 
 public class PriceCalculator {
@@ -5,15 +8,15 @@ public class PriceCalculator {
     static final long VAT_PERCENT = 10;
     static final long SHIPPING_FEE = 30_000;
 
-    static long percentOfRounded(long amount, long percent) {
+    public static long percentOfRounded(long amount, long percent) {
         return (amount * percent + 50) / 100;
     }
 
-    static long perMilleOfRounded(long amount, long perMille) {   // per mille = per thousand (‰)
+    public static long perMilleOfRounded(long amount, long perMille) {   // per mille = per thousand (‰)
         return (amount * perMille + 500) / 1000;
     }
 
-    static long calculateTotal(Product product, int quantity, MemberTier tier) {
+    public static long calculateTotal(Product product, int quantity, MemberTier tier) {
         if (quantity <= 0) {
             throw new IllegalArgumentException("quantity cant be zero or below");
         }
@@ -37,7 +40,7 @@ public class PriceCalculator {
         return discountedSubtotal + vat + shipping;
     }
 
-    static void check(String testName, long expected, long actual) {
+    public static void check(String testName, long expected, long actual) {
         if (expected == actual) {
             System.out.println("PASS  " + testName);
         } else {

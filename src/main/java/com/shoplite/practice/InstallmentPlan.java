@@ -1,3 +1,5 @@
+package com.shoplite.practice;
+
 public class InstallmentPlan {
     public static void main(String[] args) {
         long balance = 900_000;

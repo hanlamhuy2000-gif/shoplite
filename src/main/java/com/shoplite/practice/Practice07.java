@@ -1,3 +1,5 @@
+package com.shoplite.practice;
+
 import java.util.*;
 
 public class Practice07 {

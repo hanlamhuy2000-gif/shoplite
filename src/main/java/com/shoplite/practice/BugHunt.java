@@ -1,3 +1,5 @@
+package com.shoplite.practice;
+
 public class BugHunt {
     static long sumOfPrices(long[] prices) {
         long total = 0;

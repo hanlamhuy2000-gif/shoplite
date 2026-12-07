@@ -1,3 +1,5 @@
+package com.shoplite.cart;
+
 import com.shoplite.product.Product;
 
 import java.util.HashMap;

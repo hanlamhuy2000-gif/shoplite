@@ -1,3 +1,7 @@
+package com.shoplite.practice;
+
+import com.shoplite.cart.Cart;
+import com.shoplite.pricing.PriceCalculator;
 import com.shoplite.product.Product;
 
 import java.util.ArrayList;

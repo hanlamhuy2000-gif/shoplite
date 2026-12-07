@@ -1,3 +1,5 @@
+package com.shoplite.payment;
+
 public class MomoPayment implements PaymentMethod {
     @Override
     public String name() {
