@@ -4,9 +4,14 @@ import com.shoplite.customer.MemberTier;
 import com.shoplite.product.Product;
 
 public class PriceCalculator {
+
+
     static final long FREE_SHIPPING_THRESHOLD = 500_000;
     static final long VAT_PERCENT = 10;
     static final long SHIPPING_FEE = 30_000;
+
+    private PriceCalculator() {
+    }
 
     public static long percentOfRounded(long amount, long percent) {
         return (amount * percent + 50) / 100;
@@ -18,7 +23,7 @@ public class PriceCalculator {
 
     public static long calculateTotal(Product product, int quantity, MemberTier tier) {
         if (product == null) {
-            throw new IllegalArgumentException("product cannot be null");
+            throw new IllegalArgumentException("Product must not be null");
         }
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity must be positive, got: " + quantity);
@@ -42,4 +47,5 @@ public class PriceCalculator {
 
         return discountedSubtotal + vat + shipping;
     }
+
 }

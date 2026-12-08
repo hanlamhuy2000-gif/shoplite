@@ -10,10 +10,10 @@ public class Cart {
 
     public void add(Product product, int quantity) {
         if (product == null) {
-            throw new IllegalArgumentException("Product cant be null ");
+            throw new IllegalArgumentException("Product can't be null ");
         }
         if (quantity < 1) {
-            throw new IllegalArgumentException("Quantity cant be less than 1 , your input:" + quantity);
+            throw new IllegalArgumentException("Quantity can't be less than 1 , your input:" + quantity);
         }
         int current = items.getOrDefault(product, 0);
         int updated = current + quantity;
@@ -21,6 +21,9 @@ public class Cart {
     }
 
     public void remove(Product product) {
+        if (product == null) {
+            throw new IllegalArgumentException("Product can't be null ");
+        }
         items.remove(product);
     }
 
