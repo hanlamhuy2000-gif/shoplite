@@ -84,8 +84,9 @@ to use @Test
 
 ## day13
 
-- learn about optional box that alert caller if product exist. learn about orElse() and orElseThrow(), throw mean crash
-  with an error , else mean return to default. Learn about Record and when should we use it, also how to change to
+- learn about optional box that alert caller if product exist. learn about orElse() and orElseThrow(), orElseThrow
+  throws an exception for that request (e.g. 'product not found'), else mean return to default. Learn about Record and
+  when should we use it, also how to change to
   record.
 - today was quite easy to understand, but remind me of Product::name, did we create that?
 - so everyday we create a new branch, work on it, commit it to main after done and delete said branch? can you summary
