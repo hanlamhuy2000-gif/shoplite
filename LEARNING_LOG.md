@@ -73,3 +73,11 @@ _I dont even know what to ask.
 to use @Test
 -still confuse on how to read the error better on intelji and powershell.
 -I understand what is the main and branch of git but their code are quite confusing , I cant tell which im working on
+
+## day 12
+
+- learn to review code, learn about Find usage, how to update code, learn to use test, when test is red, the test and
+  code is disagree and we should see which one is wrong
+- still not sure when to use assert throw or assert equals, the meaning of each guard like Illegal, which one to use
+  when
+- no further question
