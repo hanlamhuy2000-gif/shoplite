@@ -21,33 +21,33 @@ public class StreamDemo {
 
         System.out.println("--- loop version ---");
         for (Product p : products) {
-            if (p.getPrice() >= 100_000) {
+            if (p.price() >= 100_000) {
                 System.out.println(p);
             }
         }
 
         System.out.println("--- Stream version ---");
         products.stream()
-                .filter(p -> p.getPrice() >= 100_000)
-                .filter(p -> p.getName().startsWith("Áo"))
+                .filter(p -> p.price() >= 100_000)
+                .filter(p -> p.name().startsWith("Áo"))
                 .forEach(p -> System.out.println(p));
 
 
         System.out.println("--- total ---");
         long total = products.stream()
-                .mapToLong(p -> p.getPrice())
+                .mapToLong(p -> p.price())
                 .sum();
         System.out.println(total);
 
         System.out.println("--- total2 ---");
         long expensiveTotal = products.stream()
-                .filter(p -> p.getPrice() >= 100_000)
-                .mapToLong(Product::getPrice)
+                .filter(p -> p.price() >= 100_000)
+                .mapToLong(Product::price)
                 .sum();
         System.out.println(expensiveTotal);
 
         long cheapCount = products.stream()
-                .filter(p -> p.getPrice() < 100_000)
+                .filter(p -> p.price() < 100_000)
                 .count();
         System.out.println(cheapCount);
 
@@ -106,6 +106,6 @@ public class StreamDemo {
         revenueByProduct.entrySet().stream()
                 .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
                 .limit(3)
-                .forEach(e -> System.out.println(e.getKey().getName() + ": " + e.getValue() + " VND"));
+                .forEach(e -> System.out.println(e.getKey().name() + ": " + e.getValue() + " VND"));
     }
 }

@@ -31,7 +31,7 @@ public class PriceCalculator {
         if (tier == null) {
             throw new IllegalArgumentException("Member tier must not be null");
         }
-        long subtotal = product.getPrice() * quantity;
+        long subtotal = product.price() * quantity;
         long discountPercent = tier.getDiscountPercent();
         long discount = percentOfRounded(subtotal, discountPercent);
         long discountedSubtotal = subtotal - discount;

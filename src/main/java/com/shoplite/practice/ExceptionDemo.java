@@ -51,7 +51,7 @@ public class ExceptionDemo {
                 System.out.println(customers[i] + ": order confirmed");
             } catch (OutOfStockException e) {
                 System.out.println(customers[i] + ": sorry, only " + e.getAvailable()
-                        + " " + e.getProduct().getName() + " left");
+                        + " " + e.getProduct().name() + " left");
             } finally {
                 System.out.println("(processed " + customers[i] + ")");
             }
