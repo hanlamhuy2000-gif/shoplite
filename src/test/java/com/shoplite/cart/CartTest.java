@@ -3,6 +3,8 @@ package com.shoplite.cart;
 import com.shoplite.product.Product;
 import org.junit.jupiter.api.Test;
 
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -44,6 +46,38 @@ public class CartTest {
         Cart cart = new Cart();
         assertThrows(IllegalArgumentException.class,
                 () -> cart.add(new Product("Khăn", 55_000), 0));
+    }
+
+    @Test
+    void add_nullProduct_isRejected() {
+        Cart cart = new Cart();
+        assertThrows(IllegalArgumentException.class,
+                () -> cart.add(null, 1));
+    }
+
+    @Test
+    void remove_nullProduct_isRejected() {
+        Cart cart = new Cart();
+        assertThrows(IllegalArgumentException.class,
+                () -> cart.remove(null));
+    }
+
+    @Test
+    void emptyCart_subtotalIsZero() {
+        Cart cart = new Cart();
+        assertEquals(0, cart.subtotal());
+    }
+
+    @Test
+    void getItems_returnsReadOnlyCopy() {
+        Cart cart = new Cart();
+        cart.add(new Product("ao", 22_000), 3);
+        cart.add(new Product("mu", 13_000), 2);
+
+        Map<Product, Integer> items = cart.getItems();
+
+        assertThrows(UnsupportedOperationException.class,
+                () -> items.put(new Product("mu", 13000), 2));
     }
 
 }

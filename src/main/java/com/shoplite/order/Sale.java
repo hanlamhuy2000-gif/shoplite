@@ -8,11 +8,15 @@ public class Sale {
     private final OrderStatus status;
 
     public Sale(Product product, int quantity, OrderStatus status) {
-        if (quantity < 1) {
-            throw new IllegalStateException("quantity cant be below 1, your is " + quantity);
-        }
+
         if (product == null) {
-            throw new IllegalStateException("product cant be null");
+            throw new IllegalArgumentException("product can't be null");
+        }
+        if (quantity < 1) {
+            throw new IllegalArgumentException("quantity can't be below 1, your input is " + quantity);
+        }
+        if (status == null) {
+            throw new IllegalArgumentException("Status can't be null");
         }
         this.product = product;
         this.quantity = quantity;
@@ -32,8 +36,8 @@ public class Sale {
     }
 
     public long lineTotal() {
-        long total = getProduct().getPrice() * quantity;
-        return total;
+
+        return product.getPrice() * quantity;
     }
 
 }
