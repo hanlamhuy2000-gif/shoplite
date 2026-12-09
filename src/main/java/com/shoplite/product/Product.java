@@ -23,11 +23,11 @@ public class Product {
         return name + " (" + price + " VND)";
     }
 
-    public String getName() {
+    public String name() {
         return this.name;
     }
 
-    public long getPrice() {
+    public long price() {
         return this.price;
     }
 

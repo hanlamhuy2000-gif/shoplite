@@ -32,7 +32,7 @@ public class Cart {
         for (Map.Entry<Product, Integer> entry : items.entrySet()) {
             Product product = entry.getKey();
             int quantity = entry.getValue();
-            total += product.getPrice() * quantity;
+            total += product.price() * quantity;
 
         }
         return total;

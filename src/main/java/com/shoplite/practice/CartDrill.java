@@ -51,7 +51,7 @@ public class CartDrill {
             int quantity = entry.getValue();
             // thực hiện phép tính và cộng dồn vào giá trị total
 
-            total += quantity * product.getPrice();
+            total += quantity * product.price();
         }
         // return giá trị cho người gọi
         return total;

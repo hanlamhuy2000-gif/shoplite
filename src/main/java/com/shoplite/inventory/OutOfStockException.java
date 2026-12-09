@@ -8,7 +8,7 @@ public class OutOfStockException extends RuntimeException {
     private final int available;
 
     public OutOfStockException(Product product, int requested, int available) {
-        super("Out of stock: " + product.getName() + " (requested " + requested + ", available " + available + ")");
+        super("Out of stock: " + product.name() + " (requested " + requested + ", available " + available + ")");
         this.product = product;
         this.requested = requested;
         this.available = available;

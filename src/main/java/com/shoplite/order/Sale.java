@@ -37,7 +37,7 @@ public class Sale {
 
     public long lineTotal() {
 
-        return product.getPrice() * quantity;
+        return product.price() * quantity;
     }
 
 }
