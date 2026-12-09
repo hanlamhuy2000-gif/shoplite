@@ -8,8 +8,13 @@ public class Order {
     }
 
     public void moveTo(OrderStatus next) {
+        if (next == null) {
+            throw new IllegalArgumentException("Next status must not be null");
+
+        }
+
         if (!status.canMoveTo(next)) {
-            throw new IllegalStateException("Cannot move order from " + status + " to " + next);
+            throw new IllegalArgumentException("Cannot move order from " + status + " to " + next);
         }
         status = next;
     }
