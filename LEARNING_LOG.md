@@ -98,3 +98,9 @@ to use @Test
   tale, where it store
 - I have no confuse about today
 - i have no futher question
+
+## day 15
+
+- how to use constraint in table, how to delete update a table.
+- I have no confuse about today
+- i have no futher question
