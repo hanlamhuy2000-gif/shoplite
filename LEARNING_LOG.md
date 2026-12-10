@@ -92,3 +92,9 @@ to use @Test
 - so everyday we create a new branch, work on it, commit it to main after done and delete said branch? can you summary
   each step again, that what happen when you work in a group too but other review and pull your branch?
 
+## day 14
+
+- today i first interact with postgres. i learn how to interact with ít, its function. how to name new file, create new
+  tale, where it store
+- I have no confuse about today
+- i have no futher question
