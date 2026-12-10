@@ -1,0 +1,7 @@
+CREATE TABLE products
+(
+    id    BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sku   VARCHAR(50),
+    name  VARCHAR(200),
+    price BIGINT
+);
