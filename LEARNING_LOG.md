@@ -103,4 +103,10 @@ to use @Test
 
 - how to use constraint in table, how to delete update a table.
 - I have no confuse about today
-- i have no futher question
+- i have no further question
+
+## day 16
+
+- Learn about SELECT, ORDER BY and limit. then learn about better filter like AND, OR, BETWEEN, ILIKE, OFFSET.
+- No confusion today
+- I have no question
