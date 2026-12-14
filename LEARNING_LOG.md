@@ -110,3 +110,11 @@ to use @Test
 - Learn about SELECT, ORDER BY and limit. then learn about better filter like AND, OR, BETWEEN, ILIKE, OFFSET.
 - No confusion today
 - I have no question
+
+## day 17
+
+-create new db files, learn how one-to-many, many-to-many work, why we need to create multiple table and not one big
+one, learn about cascade
+
+- No confusion today
+- I have no question
