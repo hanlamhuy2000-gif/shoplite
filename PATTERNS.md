@@ -1,0 +1,43 @@
+# My patterns
+
+## Git
+
+- Start a task: `git switch main` → `git pull` → `git switch -c feature/xyz`
+- Before every commit: `git add` → `git status` → `git diff --staged` → `git commit`
+- staged ≠ committed ≠ pushed ≠ merged (check with git status + git log)
+
+## Java
+
+- IllegalArgumentException = bad input / IllegalStateException = object in wrong state
+- When a test is red: "is the test asking for the right thing?"
+
+## SQL
+
+- Safety net: BEGIN → change → read the count → SELECT → COMMIT or ROLLBACK
+- NULL: always IS NULL, never = NULL
+- Fix data before adding a rule: find → fix → add rule
+- Delete children before parents (order_items before orders)
+- Anti-join: FROM what I list, LEFT JOIN what they might not have, WHERE that IS NULL
+- `o.id` = which column to read; `AS order_id` = what to call it in the result
+- Mixing AND / OR → always brackets
+
+## Write the anti-join pattern from memory, for "customers who never ordered."
+
+SELECT c.full_name
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL;
+
+## In a LEFT JOIN, why does a condition on the right-hand table belong in ON and not in WHERE?
+
+-ON runs during the join; WHERE runs after it. A LEFT JOIN first fills the missing side with NULL, and then any WHERE
+condition on that side (o.status <> ...) is unknown for those NULL rows, so it throws them away. The LEFT JOIN silently
+becomes a plain JOIN.
+
+## What does column reference "id" is ambiguous mean, and what's the habit that prevents it?
+
+- "Ambiguous" is about input: in SELECT id, PostgreSQL can't tell which table's id you mean, so it refuses. The fix is
+  the prefix: o.id. AS is something else, the output label. You saw both today, but they solve different problems:
+
+o.id → which column to read (fixes "ambiguous")
+AS order_id → what to call it in the result

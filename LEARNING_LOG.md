@@ -118,3 +118,9 @@ one, learn about cascade
 
 - No confusion today
 - I have no question
+
+## day 18
+
+- create day18_Join to test JOIN and LEFT JOIN.
+- no confusion today
+- I have no question
