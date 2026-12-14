@@ -35,12 +35,14 @@ FROM products p
          LEFT JOIN order_items oi ON p.id = oi.product_id
 WHERE oi.id is NULL
 ORDER BY p.price DESC, p.name ASC;
+
 -- 2. Shipping team: for every order with status PAID, show the order id, customer name, phone and address.
 SELECT o.id AS order_id, c.full_name, c.phone, c.address
 FROM orders o
          JOIN customers c ON c.id = o.customer_id
 WHERE o.status = 'PAID'
 ORDER BY c.full_name, o.id;
+
 -- 3. Everything sold in the "Áo" category: product name, quantity, unit price, and the customer's name. (You'll need 5 tables. Draw the path first, on paper or in a comment: categories → products → … → customers.)
 SELECT p.name, oi.quantity, oi.unit_price, c.full_name
 FROM customers c
