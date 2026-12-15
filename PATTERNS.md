@@ -60,3 +60,15 @@ ORDER BY total_spend DESC;
 -WHERE run before GROUP BY to filter individual rows, HAVING run after GROUP BY and filter group
 
 ## you declare in SELECT then you have to use it in GROUP BY
+
+## CTE and rank()
+
+row_number() OVER (PARTITION BY c.id
+ORDER BY o.created_at DESC, o.id DESC
+) AS n
+
+## Where cant you aggreate or thing in SELECT unless CTE
+
+## Need one row per group → GROUP BY
+
+Need every row, plus something about its group (rank, group total, share %) → window function
