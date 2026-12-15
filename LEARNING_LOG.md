@@ -130,3 +130,10 @@ one, learn about cascade
 -learn how to use Aggregate in SELECT, learn to use HAVING and GROUP BY. declare month with Trunc
 -no confusion today
 -I have no question
+
+## day 20
+
+- learn to use CTE and rank() row
+- I still a bit confuse about their function, like for example n=1 , n has alot inside so what part of its gain value of
+  1 or it just the first row in the table, what if n= 2 or more , we take more row or take second row?
+- no futher question
