@@ -71,4 +71,30 @@ ORDER BY o.created_at DESC, o.id DESC
 
 ## Need one row per group → GROUP BY
 
-Need every row, plus something about its group (rank, group total, share %) → window function
+- Need every row, plus something about its group (rank, group total, share %) → window function
+
+## FROM generate_series(1, 2000000)
+
+- Runs the SELECT expressions 2,000,000 times, generating fresh random() values (each 0.0 <= r < 1.0) on every row.
+
+## customer_id: floor(random() * 200000)
+
+- produces 0 to 199999; adding 1 picks a random customer ID from 1 to 200000 (averaging ~10 orders per customer).
+
+## floor(x) — Round Down to the Nearest Integer
+
+floor(4.9) → 4
+floor(0.2) → 0
+
+## 1 + floor(random() * 200000)
+
+-random() returns a decimal from 0.0 up to 0.999999... (never 1.0)
+-random() * 200000 returns 0.0 up to 199999.999....
+
+- floor(...) turns that into a whole integer from 0 to 199999.
+- 1 + ... shifts the range to 1 through 200000.
+
+## lpad(g::text, 8, '0')
+
+- 8, '0' does not mean "generate eight '0's." It means "make the final string 8 characters wide by adding '0's on the
+  left if it is shorter than 8 characters."
