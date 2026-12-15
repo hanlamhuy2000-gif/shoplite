@@ -124,3 +124,9 @@ one, learn about cascade
 - create day18_Join to test JOIN and LEFT JOIN.
 - no confusion today
 - I have no question
+
+## day 19
+
+-learn how to use Aggregate in SELECT, learn to use HAVING and GROUP BY. declare month with Trunc
+-no confusion today
+-I have no question
