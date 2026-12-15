@@ -41,3 +41,22 @@ becomes a plain JOIN.
 
 o.id → which column to read (fixes "ambiguous")
 AS order_id → what to call it in the result
+
+## day 19 code (JOIN, GROUP BY, HAVING)
+
+SELECT c.id AS customer_id,
+c.full_name AS customer_name,
+sum(oi.quantity * oi.unit_price) AS total_spend
+FROM customers c
+JOIN orders o ON c.id = o.customer_id
+JOIN order_items oi ON o.id = oi.order_id
+WHERE o.status IN ('PAID', 'SHIPPED', 'DELIVERED')
+GROUP BY c.id, c.full_name
+HAVING sum(oi.quantity * oi.unit_price) > 1500000
+ORDER BY total_spend DESC;
+
+## HAVING and WHERE
+
+-WHERE run before GROUP BY to filter individual rows, HAVING run after GROUP BY and filter group
+
+## you declare in SELECT then you have to use it in GROUP BY
