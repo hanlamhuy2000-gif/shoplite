@@ -72,3 +72,26 @@ ORDER BY o.created_at DESC, o.id DESC
 ## Need one row per group → GROUP BY
 
 Need every row, plus something about its group (rank, group total, share %) → window function
+
+## Let's try a different picture. The index on created_at is like a list of all orders sorted by exact time:
+
+2026-06-14 23:58:12
+2026-06-15 00:03:41 ←┐
+2026-06-15 09:17:05 │ all orders of 15 June are
+2026-06-15 18:44:30 │ ONE BLOCK in the sorted list
+2026-06-15 23:59:59 ←┘
+2026-06-16 00:00:07
+Version 2 asks: "give me everything from 15 Jun 00:00 up to (not including) 16 Jun 00:00." That's one block in the
+sorted list. Jump to the start, read until the end. ✅ Fast.
+Version 1 asks: "give me rows where date_trunc('day', created_at) equals 15 June." PostgreSQL treats date_trunc(...) as
+a new, calculated value. The list is sorted by created_at, not by that calculated value, so it can't use the list. It
+has to calculate date_trunc for all 2 million rows and compare each one. ❌
+
+The rule again: keep the column "bare" on one side of the comparison (no function around it) and move the calculation to
+the other side, as a range.
+
+## Not quite. Use the phone book (sorted by last name, then first name):
+
+WHERE order_id = 5 is like "everyone named Nguyễn": order_id is the first column, so all order_id = 5 rows are together.
+✅ Yes, it helps.
+WHERE product_id = 5 is like "everyone named An": product_id is the second column, so those rows are scattered. ❌ No.
