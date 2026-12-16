@@ -137,3 +137,9 @@ one, learn about cascade
 - I still a bit confuse about their function, like for example n=1 , n has alot inside so what part of its gain value of
   1 or it just the first row in the table, what if n= 2 or more , we take more row or take second row?
 - no futher question
+
+## day 21
+
+-learn about indedes to help search quicker
+-quite hard to remember all the new code
+-no furhter question
