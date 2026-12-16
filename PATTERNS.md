@@ -95,3 +95,7 @@ the other side, as a range.
 WHERE order_id = 5 is like "everyone named Nguyễn": order_id is the first column, so all order_id = 5 rows are together.
 ✅ Yes, it helps.
 WHERE product_id = 5 is like "everyone named An": product_id is the second column, so those rows are scattered. ❌ No.
+
+## Don't write values computed outside the database; let it decide in one statement
+
+## SELECT stock FROM products WHERE sku ='SHOE-009' FORUPDATE;
