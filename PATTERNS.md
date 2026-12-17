@@ -98,4 +98,24 @@ WHERE product_id = 5 is like "everyone named An": product_id is the second colum
 
 ## Don't write values computed outside the database; let it decide in one statement
 
+HEAD
+
 ## SELECT stock FROM products WHERE sku ='SHOE-009' FORUPDATE;
+
+## DriverManager ──getConnection──► Connection ──prepareStatement──► PreparedStatement ──executeQuery──► ResultSet
+
+"dial the DB"                   "the open line"                   "the SQL to send"                  "the rows that come
+back"
+
+## Every method that reads from a database, in any Java project, follows the same 6 steps:
+
+1. write the SQL
+2. open a connection ┐
+3. prepare the statement │ inside try (... ) so everything closes itself
+4. execute it → ResultSet ┘
+5. for each row (rs.next()): read columns → build a Java object
+6. return it (Optional for "maybe one", List for "many")
+
+## SELECT stock FROM products WHERE sku ='SHOE-009' FORUPDATE;
+
+**origin/main**
