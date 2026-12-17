@@ -98,6 +98,8 @@ WHERE product_id = 5 is like "everyone named An": product_id is the second colum
 
 ## Don't write values computed outside the database; let it decide in one statement
 
+HEAD
+
 ## SELECT stock FROM products WHERE sku ='SHOE-009' FORUPDATE;
 
 ## DriverManager ──getConnection──► Connection ──prepareStatement──► PreparedStatement ──executeQuery──► ResultSet
@@ -113,3 +115,7 @@ back"
 4. execute it → ResultSet ┘
 5. for each row (rs.next()): read columns → build a Java object
 6. return it (Optional for "maybe one", List for "many")
+
+## SELECT stock FROM products WHERE sku ='SHOE-009' FORUPDATE;
+
+**origin/main**
