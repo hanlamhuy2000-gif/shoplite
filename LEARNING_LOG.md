@@ -150,3 +150,12 @@ one, learn about cascade
 multiple table.
 -no confusion
 -no question for today
+
+## day 23
+
+-learn about how to connect java with postgres through JDBC. we attack our own code with 'NOPE' and 1=1 only to upate
+the defend with setString.
+
+- I dont understand the code inside try like connection, DriverManager is this something we just copy paste every
+  project?
+- no further question
