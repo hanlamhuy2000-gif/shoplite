@@ -143,3 +143,10 @@ one, learn about cascade
 -learn about indedes to help search quicker
 -quite hard to remember all the new code
 -no furhter question
+
+## day 22
+
+-learn about what to do when 2 transaction happen at the same time. FOR UPDATE when you need data from, row lock.
+multiple table.
+-no confusion
+-no question for today
