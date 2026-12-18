@@ -159,3 +159,12 @@ the defend with setString.
 - I dont understand the code inside try like connection, DriverManager is this something we just copy paste every
   project?
 - no further question
+
+## day 24
+
+-learn about API design, Java -> HTTP and status codes
+
+- curl.exe -i -X GET https://jsonplaceholder.typicode.com/products (mean read product)
+- still try to rembember curl.exe and to my research it has alot of different way to write it but i dont undetand what
+  make them so different.
+- no further question

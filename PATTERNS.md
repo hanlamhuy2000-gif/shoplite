@@ -119,3 +119,30 @@ back"
 ## SELECT stock FROM products WHERE sku ='SHOE-009' FORUPDATE;
 
 **origin/main**
+
+## Java → HTTP
+
+| In your Java code                    | HTTP status               |
+|--------------------------------------|---------------------------|
+| empty Optional                       | 404 Not Found             |
+| IllegalArgumentException (bad input) | 400 Bad Request           |
+| IllegalStateException (wrong state)  | 409 ConflictS             |
+| any unexpected exception             | 500 Internal Server Error |
+
+## Status code families
+
+| Family | Meaning                      | Common ones                                                                           |
+|--------|------------------------------|---------------------------------------------------------------------------------------|
+| 2xx    | ✅ success                   | 200 OK, 201 Created, 204 No Content                                                   |
+| 4xx    | ❌ the client made a mistake | 400 Bad Request (invalid data), 401 (not logged in), 403,  404 Not Found,409 Conflict |
+| 5xx    | 💥 the server failed         | Internal Server Error (a bug, the database is down…)                                  |
+
+## Why /products?category=giay-dep and not /products/giay-dep?
+
+The path names one specific thing. /products/SHOE-009 = "the product whose SKU is SHOE-009." So /products/giay-dep would
+mean "the product whose SKU is giay-dep", which doesn't exist.
+A category isn't a product. It's a filter on the list of products. Filters go in the query: /products?category=giay-dep.
+And query parameters combine freely, which paths can't do:
+/products?category=giay-dep&maxPrice=500000&sort=price&page=2
+
+That's Day 16's WHERE, ORDER BY and OFFSET, written as a URL.
