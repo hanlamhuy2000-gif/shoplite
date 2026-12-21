@@ -131,11 +131,11 @@ back"
 
 ## Status code families
 
-| Family | Meaning                      | Common ones                                                                           |
-|--------|------------------------------|---------------------------------------------------------------------------------------|
-| 2xx    | ✅ success                   | 200 OK, 201 Created, 204 No Content                                                   |
-| 4xx    | ❌ the client made a mistake | 400 Bad Request (invalid data), 401 (not logged in), 403,  404 Not Found,409 Conflict |
-| 5xx    | 💥 the server failed         | Internal Server Error (a bug, the database is down…)                                  |
+| Family | Meaning                      | Common ones                                                                                                   |
+|--------|------------------------------|---------------------------------------------------------------------------------------------------------------|
+| 2xx    | ✅ success                   | 200 OK, 201 Created, 204 No Content                                                                           |
+| 4xx    | ❌ the client made a mistake | 400 Bad Request (invalid data), 401 (not logged in), 403,  404 Not Found,409 Conflict, 405 Method Not Allowed |
+| 5xx    | 💥 the server failed         | Internal Server Error (a bug, the database is down…)                                                          |
 
 ## Why /products?category=giay-dep and not /products/giay-dep?
 
@@ -146,3 +146,19 @@ And query parameters combine freely, which paths can't do:
 /products?category=giay-dep&maxPrice=500000&sort=price&page=2
 
 That's Day 16's WHERE, ORDER BY and OFFSET, written as a URL.
+
+## @RestController (on the class)
+
+-"Spring, this class handles web requests, and whatever its methods return should be sent back as JSON." Without it,
+Spring ignores the class: no URLs, nothing.
+
+## @GetMapping("/api/health")
+
+-"When a GET request arrives at /api/health, run this method." It's the connection between a URL (yesterday's API table)
+and your Java code. A POST to the same URL doesn't match, hence the 405.
+
+## @Value("${spring.application.name}")
+
+-"Spring, when you create this object, fill in this parameter with the value of spring.application.name from
+application.properties." ${...} means "look up this setting." That's why changing the properties file changed the JSON
+without touching Java.
