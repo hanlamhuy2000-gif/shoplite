@@ -168,3 +168,9 @@ the defend with setString.
 - still try to rembember curl.exe and to my research it has alot of different way to write it but i dont undetand what
   make them so different.
 - no further question
+
+## day 25
+
+-make my first api, learn new annotation like @SpringBootApplication,@RestController, @GetMapping
+-Im still not sure what is define as a api, a line of code, @ or multiple connections.
+-no further question.
