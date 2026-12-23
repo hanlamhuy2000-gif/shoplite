@@ -1,14 +1,20 @@
 package com.shoplite.product;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Repository;
+
 import java.sql.*;
 import java.util.Optional;
 
+@Repository
 public class ProductRepository {
     private final String url;
     private final String user;
     private final String password;
 
-    public ProductRepository(String url, String user, String password) {
+    public ProductRepository(@Value("${shoplite.db.url}") String url,
+                             @Value("${shoplite.db.user}") String user,
+                             @Value("${shoplite.db.password}") String password) {
         this.url = url;
         this.user = user;
         this.password = password;

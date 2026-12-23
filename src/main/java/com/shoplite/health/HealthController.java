@@ -20,4 +20,5 @@ public class HealthController {
         return new HealthResponse(appName, "UP", OffsetDateTime.now());
     }
 
+
 }
