@@ -174,3 +174,10 @@ the defend with setString.
 -make my first api, learn new annotation like @SpringBootApplication,@RestController, @GetMapping
 -Im still not sure what is define as a api, a line of code, @ or multiple connections.
 -no further question.
+
+## day 26
+
+-learn about Dependency Injection, @RestController, @Service, @Repository
+-no confusion today
+
+- no furhter question
