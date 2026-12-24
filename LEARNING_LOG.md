@@ -181,3 +181,10 @@ the defend with setString.
 -no confusion today
 
 - no furhter question
+
+## day 27
+
+-learn about jpa , hibernate
+
+- no confusion
+- no question
