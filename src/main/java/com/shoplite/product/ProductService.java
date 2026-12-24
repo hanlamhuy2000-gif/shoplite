@@ -16,8 +16,9 @@ public class ProductService {
 
     public Optional<Product> findBySku(String sku) throws SQLException {
         if (sku == null || sku.isBlank()) {
-            throw new IllegalArgumentException("sku must not be null or blank");
+            throw new IllegalArgumentException("SKJ must not be blank");
         }
-        return productRepository.findBySku(sku);
+        return productRepository.findBySku(sku)
+                .map(entity -> new Product(entity.getName(), entity.getPrice()));
     }
 }
