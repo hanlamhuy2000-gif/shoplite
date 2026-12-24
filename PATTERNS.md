@@ -162,3 +162,19 @@ and your Java code. A POST to the same URL doesn't match, hence the 405.
 -"Spring, when you create this object, fill in this parameter with the value of spring.application.name from
 application.properties." ${...} means "look up this setting." That's why changing the properties file changed the JSON
 without touching Java.
+
+## Flyway migrations
+
+- Location: src/main/resources/db/migration/ (NOT project-root db/)
+- Name: V<number>__<description>.sql (TWO underscores)
+- Schema change = new file. Never type ALTER in psql. Never edit an applied file.
+- Mistake in an applied migration → write the next V with the fix.
+- Existing DB without history → baseline-on-migrate + baseline-version
+- Test: empty DB + run app → must build everything from files alone
+
+| Flyway says                  | Meaning                                        |
+|------------------------------|------------------------------------------------|
+| No migrations found (WARN)   | wrong folder / name → nothing runs             |
+| syntax error ... rolled back | fix the file, rerun (no history row)           |
+| checksum mismatch            | someone edited an applied file → undo the edit |
+| already exists               | change was made by hand AND by migration       |
