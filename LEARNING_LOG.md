@@ -184,7 +184,12 @@ the defend with setString.
 
 ## day 27
 
--learn about jpa , hibernate
+- learn about jpa , hibernate
+- no confusion
+- no question
 
+## day 28
+
+- learn about flyway, how to move files in, mistake we could make and way to fix. how to test it
 - no confusion
 - no question
