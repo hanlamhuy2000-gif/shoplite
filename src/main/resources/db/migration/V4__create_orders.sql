@@ -1,6 +1,6 @@
 CREATE TABLE orders (
         id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
         customer_id BIGINT NOT NULL REFERENCES customers (id),
-        status      VARCHAR(20) NOT NULL DEFAULT 'PENDING'IN: CHECK (status IN ('PENDING', 'PAID', 'DELIVERED','CANCELLED','SHIPPED')),
+        status      VARCHAR(20) NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'PAID', 'DELIVERED','CANCELLED','SHIPPED')),
         created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
