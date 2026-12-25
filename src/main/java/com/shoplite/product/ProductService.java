@@ -35,5 +35,20 @@ public class ProductService {
         return ProductResponse.from(saved);
     }
 
+    public Optional<ProductResponse> update(String sku, ProductRequest request) {
+        return productRepository.findBySku(sku)
+                .map(entity -> {
+                    entity.update(request.name(), request.price(), request.categoryId(), request.stock());
+                    return ProductResponse.from(productRepository.save(entity));
+                });
+    }
 
+    public boolean delete(String sku) {
+        Optional<ProductEntity> found = productRepository.findBySku(sku);
+        if (found.isEmpty()) {
+            return false;
+        }
+        productRepository.delete(found.get());
+        return true;
+    }
 }

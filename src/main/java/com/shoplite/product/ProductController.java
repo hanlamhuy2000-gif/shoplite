@@ -1,5 +1,6 @@
 package com.shoplite.product;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +33,25 @@ public class ProductController {
             return ResponseEntity
                     .created(URI.create("/api/products/" + created.sku()))
                     .body(created);
-        } catch (IllegalStateException e) {
+        } catch (IllegalStateException | DataIntegrityViolationException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+    }
+
+    @PutMapping("/api/products/{sku}")
+    public ResponseEntity<ProductResponse> update(@PathVariable String sku,
+                                                  @RequestBody ProductRequest request) {
+        return ResponseEntity.of(productService.update(sku, request));
+    }
+
+    @DeleteMapping("/api/products/{sku}")
+    public ResponseEntity<Void> delete(@PathVariable String sku) {
+        try {
+            if (productService.delete(sku)) {
+                return ResponseEntity.noContent().build();
+            }
+            return ResponseEntity.notFound().build();
+        } catch (DataIntegrityViolationException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
     }

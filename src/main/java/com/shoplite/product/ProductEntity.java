@@ -26,6 +26,13 @@ public class ProductEntity {
         this.stock = stock;
     }
 
+    public void update(String name, Long price, Long categoryId, Integer stock) {
+        this.name = name;
+        this.price = price;
+        this.categoryId = categoryId;
+        this.stock = stock;
+    }
+
     // getters: let IntelliJ write them (see below)
     public Long getId() {
         return id;
