@@ -35,7 +35,7 @@ public class ProductService {
         return ProductResponse.from(saved);
     }
 
-    public Optional<ProductResponse> update(String sku, ProductRequest request) {
+    public Optional<ProductResponse> update(String sku, ProductUpdateRequest request) {
         return productRepository.findBySku(sku)
                 .map(entity -> {
                     entity.update(request.name(), request.price(), request.categoryId(), request.stock());
