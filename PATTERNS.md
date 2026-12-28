@@ -188,8 +188,12 @@ without touching Java.
 | create | POST /things         | 201 + Location + body | 409 duplicate                |
 | update | PUT /things/{key}    | 200                   | 404                          |
 | delete | DELETE /things/{key} | 204                   | 404, 409 if still referenced |
- 
+
 - Entity = table row (internal). Response record = what clients see. Request record = what clients send.
 - Exception → status: empty Optional → 404, IllegalState / DataIntegrityViolation → 409, uncaught → 500
 - Check-then-act isn't safe → the DB constraint is the real guard
 - Before `git switch -c`: `git switch main` + `git pull`. Pushed ≠ merged.
+
+## Valid
+
+- @Valid make java check every @ and report all the error at once while the database stop at first error it see.
