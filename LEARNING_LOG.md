@@ -199,3 +199,9 @@ the defend with setString.
 - Learn about REST crud pattern. learn why empty optional dont return not found
 - no confusion
 - no question
+
+## day 30
+
+- Learn about @Valid, a way to make java check every annotation before get to the database
+- a bit too many new code for me to remember it all, im trying to write it all down in a note
+- no question for today
