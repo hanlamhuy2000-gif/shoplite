@@ -178,3 +178,18 @@ without touching Java.
 | syntax error ... rolled back | fix the file, rerun (no history row)           |
 | checksum mismatch            | someone edited an applied file → undo the edit |
 | already exists               | change was made by hand AND by migration       |
+
+## REST CRUD pattern (Controller → Service → Repository)
+
+| Action | Method               | Success               | Failure                      |
+|--------|----------------------|-----------------------|------------------------------|
+| list   | GET /things          | 200 + [] if empty     | none                         |
+| one    | GET /things/{key}    | 200                   | 404                          |
+| create | POST /things         | 201 + Location + body | 409 duplicate                |
+| update | PUT /things/{key}    | 200                   | 404                          |
+| delete | DELETE /things/{key} | 204                   | 404, 409 if still referenced |
+ 
+- Entity = table row (internal). Response record = what clients see. Request record = what clients send.
+- Exception → status: empty Optional → 404, IllegalState / DataIntegrityViolation → 409, uncaught → 500
+- Check-then-act isn't safe → the DB constraint is the real guard
+- Before `git switch -c`: `git switch main` + `git pull`. Pushed ≠ merged.
