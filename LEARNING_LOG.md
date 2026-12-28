@@ -193,3 +193,9 @@ the defend with setString.
 - learn about flyway, how to move files in, mistake we could make and way to fix. how to test it
 - no confusion
 - no question
+
+## day 29
+
+- Learn about REST crud pattern. learn why empty optional dont return not found
+- no confusion
+- no question
