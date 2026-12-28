@@ -1,12 +1,17 @@
 package com.shoplite.product;
 
+import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 public class ProductController {
@@ -27,7 +32,7 @@ public class ProductController {
     }
 
     @PostMapping("/api/products")
-    public ResponseEntity<ProductResponse> create(@RequestBody ProductRequest request) {
+    public ResponseEntity<ProductResponse> create(@Valid @RequestBody ProductRequest request) {
         try {
             ProductResponse created = productService.create(request);
             return ResponseEntity
@@ -40,7 +45,7 @@ public class ProductController {
 
     @PutMapping("/api/products/{sku}")
     public ResponseEntity<ProductResponse> update(@PathVariable String sku,
-                                                  @RequestBody ProductRequest request) {
+                                                  @Valid @RequestBody ProductUpdateRequest request) {
         return ResponseEntity.of(productService.update(sku, request));
     }
 
@@ -54,5 +59,14 @@ public class ProductController {
         } catch (DataIntegrityViolationException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> handleValidation(MethodArgumentNotValidException e) {
+        Map<String, String> errors = new LinkedHashMap<>();
+        for (FieldError fieldError : e.getBindingResult().getFieldErrors()) {
+            errors.put(fieldError.getField(), fieldError.getDefaultMessage());
+        }
+        return ResponseEntity.badRequest().body(errors);
     }
 }
